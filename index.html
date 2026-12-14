@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Физика ОГЭ · Тренажёр</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --page: var(--tg-theme-secondary-bg-color, #eef0f4);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --text: var(--tg-theme-text-color, #15181d);
+  --hint: var(--tg-theme-hint-color, #858b96);
+  --link: var(--tg-theme-link-color, #2f6fe4);
+  --btn: var(--tg-theme-button-color, #2f6fe4);
+  --btn-text: var(--tg-theme-button-text-color, #ffffff);
+  --soft: var(--tg-theme-secondary-bg-color, #eef0f4);
+  --line: rgba(128,132,140,.28);
+  --ok:#22a35a; --bad:#e0443a; --mid:#e3a008;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page: var(--tg-theme-secondary-bg-color, #111316);
+    --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #1d2025));
+    --text: var(--tg-theme-text-color, #eef0f3);
+    --hint: var(--tg-theme-hint-color, #8d939d);
+    --link: var(--tg-theme-link-color, #6ea2ff);
+    --btn: var(--tg-theme-button-color, #3d7ff0);
+    --soft: var(--tg-theme-secondary-bg-color, #111316);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--page);color:var(--text);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:10px 12px calc(92px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:5;background:var(--page);display:flex;align-items:center;gap:8px;padding:10px 12px 6px;max-width:640px;margin:0 auto}
+header.top h1{font-size:17px;margin:0;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{border:0;background:var(--card);border-radius:10px;width:36px;height:36px;font-size:20px;line-height:1;display:none}
+body.web .back.on{display:block}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,#3a47d5 0%,#2f80ed 55%,#00b4db 100%);color:#fff;border-radius:18px;padding:18px 16px;margin:8px 0 10px;position:relative;overflow:hidden}
+.hero h2{margin:0 0 4px;font-size:22px}
+.hero p{margin:0;opacity:.92;font-size:14px}
+.hero .atom{position:absolute;right:-18px;top:-14px;width:120px;opacity:.22}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{background:rgba(255,255,255,.2);border-radius:20px;padding:4px 10px;font-size:13px}
+.h{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--hint);margin:16px 4px 6px;font-weight:600}
+.muted{color:var(--hint);font-size:14px}
+.small{font-size:13px}
+.btn{display:block;width:100%;padding:13px 14px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-text);font-weight:600;font-size:16px;margin:8px 0;text-align:center}
+.btn.sec{background:var(--card);color:var(--link)}
+.btn.ghost{background:transparent;color:var(--link);padding:8px}
+.btn:disabled{opacity:.45}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .it:last-child{border-bottom:0}
+.num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.num.done{background:var(--ok);color:#fff}.num.part{background:var(--mid);color:#fff}
+.it .tx{flex:1;min-width:0}.it .tx b{display:block;font-weight:600;font-size:15px}
+.it .tx span{color:var(--hint);font-size:13px}
+.chev{color:var(--hint);font-size:20px}
+.stats{display:flex;gap:8px}
+.stat{flex:1;background:var(--card);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--hint)}
+.bar{height:8px;background:var(--soft);border-radius:6px;overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:var(--btn);border-radius:6px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--hint);margin-right:4px}
+.q{font-size:16px}
+.q p{margin:0 0 8px}
+.quote{border-left:3px solid var(--btn);padding:6px 0 6px 12px;margin:10px 0;font-size:15px;color:var(--text);opacity:.92}
+.fig{margin:10px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+svg.g text{font-size:11px;fill:var(--hint)}
+svg.g .lb{fill:var(--text);font-size:12px;font-weight:600}
+svg.g .gr{stroke:var(--line);stroke-width:1}
+svg.g .ax{stroke:var(--text);stroke-width:1.5;fill:none}
+svg.g .pl{stroke:var(--btn);stroke-width:3;fill:none;stroke-linejoin:round}
+svg.g .water{fill:rgba(47,128,237,.28)}
+svg.g .tri{font-size:30px;fill:var(--text);font-weight:700;text-anchor:middle;font-family:Georgia,serif;font-style:italic}
+.cols .lst{margin:6px 0 10px}
+.cols .lst div{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.cols .lst div:last-child{border-bottom:0}
+.cols .lst b{display:inline-block;min-width:24px;color:var(--link)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);margin:7px 0;background:var(--card);font-size:15px}
+.opt .d{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.opt.sel{border-color:var(--btn)}
+.opt.sel .d{background:var(--btn);border-color:var(--btn);color:var(--btn-text)}
+.opt.right{border-color:var(--ok)}.opt.wrong{border-color:var(--bad)}
+.seqrow{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.seqrow .L{flex:0 0 26px;font-weight:700;color:var(--link);font-size:17px}
+.seqrow .chips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.dg{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.dg.sel{background:var(--btn);border-color:var(--btn);color:var(--btn-text)}
+.inp{display:flex;align-items:center;gap:8px;margin:10px 0}
+.inp input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);outline:none}
+.inp input:focus{border-color:var(--btn)}
+.inp .u{font-weight:600;color:var(--hint);white-space:nowrap}
+.pm{font-size:20px;color:var(--hint)}
+.res{border-radius:14px;padding:12px 14px;margin:12px 0}
+.res.ok{background:rgba(34,163,90,.13)}.res.mid{background:rgba(227,160,8,.15)}.res.bad{background:rgba(224,68,58,.12)}
+.res b.big{font-size:17px}
+.expl{font-size:15px}
+.navq{display:flex;align-items:center;gap:6px;margin:4px 0 0}
+.navq .dots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.navq .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.navq .dots i.on{background:var(--btn);transform:scale(1.3)}
+.navq .dots i.ok{background:var(--ok)}
+.navq button{border:0;background:var(--soft);border-radius:10px;width:40px;height:34px;font-size:18px}
+.chipbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chipbar::-webkit-scrollbar{display:none}
+.chipbar button{flex:0 0 auto;border:0;border-radius:18px;padding:7px 13px;background:var(--card);font-size:14px}
+.chipbar button.on{background:var(--btn);color:var(--btn-text)}
+.search{width:100%;font:inherit;padding:11px 12px;border-radius:12px;border:0;background:var(--card);color:var(--text);outline:none;margin:4px 0 6px}
+details.f{background:var(--card);border-radius:14px;margin:8px 0;padding:0 14px}
+details.f summary{list-style:none;padding:12px 0;cursor:pointer}
+details.f summary::-webkit-details-marker{display:none}
+details.f .nm{font-size:13px;color:var(--hint);display:flex;justify-content:space-between;gap:8px}
+.fx{font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:20px;margin-top:2px;line-height:1.35}
+details.f .bd{padding:0 0 12px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.box{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--soft);white-space:nowrap}
+.nuc{white-space:nowrap}
+.ns{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.6em;line-height:1.05;vertical-align:-.45em;margin-right:1px}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:22px 16px}
+.flash .nm{font-size:19px;font-weight:600}
+.flash .fx{font-size:26px;margin:12px 0 8px}
+.flash .vv{font-size:14px;color:var(--hint)}
+.rate{display:flex;gap:6px}
+.rate .btn{flex:1;font-size:14px;padding:12px 6px}
+.rate .b0{background:var(--bad);color:#fff}.rate .b1{background:var(--mid);color:#fff}.rate .b2{background:var(--ok);color:#fff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding:0 0 12px 40px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:var(--btn);color:var(--btn-text);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.steps b{display:block;margin-bottom:2px}
+.steps span{font-size:15px}
+.boxes{display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0 4px}
+.boxes div{flex:1;text-align:center;font-size:11px;color:var(--hint)}
+.boxes i{display:block;background:var(--btn);border-radius:6px 6px 2px 2px;margin:0 auto 4px;width:70%;min-height:3px}
+.boxes div:first-child i{background:var(--hint)}
+textarea{width:100%;min-height:90px;font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);resize:vertical;outline:none}
+.sc{display:flex;gap:6px;margin:6px 0}
+.sc button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 0;font-weight:700}
+.sc button.sel{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;max-width:130px;border:0;background:none;padding:6px 0 4px;color:var(--hint);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav.tabs button .ic{width:23px;height:23px;margin-bottom:1px}
+nav.tabs button.on{color:var(--btn)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(20,22,26,.92);color:#fff;padding:9px 14px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><button class="back" data-act="back" aria-label="Назад">‹</button><h1 id="ttl">Физика ОГЭ</h1></header>
+<div class="wrap" id="app"></div>
+<nav class="tabs" id="tabs">
+  <button data-act="tab" data-t="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg> Главная</button>
+  <button data-act="tab" data-t="p1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l2.2-1.5V17"/></svg> Часть 1</button>
+  <button data-act="tab" data-t="p2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.2 9.5a2.8 2.8 0 1 1 4.9 1.9L9 17h6"/></svg> Часть 2</button>
+  <button data-act="tab" data-t="f"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4H7l6 8-6 8h10"/></svg> Формулы</button>
+  <button data-act="tab" data-t="learn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg> Учить</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ ПОМОЩНИКИ ДЛЯ КОНТЕНТА ============ */
+function nuc(A,Z,X){return '<span class="nuc"><span class="ns"><span>'+A+'</span><span>'+Z+'</span></span>'+X+'</span>'}
+function fN(x){return String(x).replace('-','−').replace('.',',')}
+function graph(o){
+  var W=330,H=240,L=44,R=16,T=18,B=36,pw=W-L-R,ph=H-T-B;
+  function X(x){return (L+(x-o.xmin)/(o.xmax-o.xmin)*pw).toFixed(1)}
+  function Y(y){return (T+(o.ymax-y)/(o.ymax-o.ymin)*ph).toFixed(1)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" class="g" role="img">';
+  for(var x=o.xmin;x<=o.xmax+1e-9;x+=o.xstep){s+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+ph)+'" class="gr"/><text x="'+X(x)+'" y="'+(T+ph+15)+'" text-anchor="middle">'+fN(x)+'</text>'}
+  for(var y=o.ymin;y<=o.ymax+1e-9;y+=o.ystep){s+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+pw)+'" y2="'+Y(y)+'" class="gr"/><text x="'+(L-6)+'" y="'+(+Y(y)+4)+'" text-anchor="end">'+fN(y)+'</text>'}
+  var y0=(o.ymin<=0&&o.ymax>=0)?Y(0):(T+ph);
+  s+='<line x1="'+L+'" y1="'+y0+'" x2="'+(L+pw+8)+'" y2="'+y0+'" class="ax"/><line x1="'+L+'" y1="'+(T+ph)+'" x2="'+L+'" y2="'+(T-8)+'" class="ax"/>';
+  s+='<polyline points="'+o.pts.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'" class="pl"/>';
+  s+='<text x="'+(L+pw+6)+'" y="'+(H-4)+'" text-anchor="end" class="lb">'+o.xl+'</text><text x="'+(L+6)+'" y="'+(T-6)+'" class="lb">'+o.yl+'</text></svg>';
+  return s;
+}
+function beaker(level){
+  var H0=270,k=2.2,yl=H0-level*k;
+  var s='<svg viewBox="0 0 230 300" class="g" role="img" style="max-width:230px">';
+  s+='<rect x="71" y="'+yl+'" width="78" height="'+(285-yl)+'" class="water"/>';
+  s+='<path d="M71 '+(yl-2)+' Q110 '+(yl+5)+' 149 '+(yl-2)+'" stroke="rgba(47,128,237,.9)" stroke-width="2" fill="none"/>';
+  s+='<path d="M70 26 V285 H150 V26" class="ax"/><path d="M62 26 H70 M150 26 H158" class="ax"/>';
+  for(var v=0;v<=100;v+=5){var y=H0-v*k,mj=v%20===0;s+='<line x1="150" y1="'+y+'" x2="'+(mj?126:138)+'" y2="'+y+'" class="ax" style="stroke-width:1.2"/>';if(mj)s+='<text x="158" y="'+(y+4)+'">'+v+'</text>'}
+  s+='<text x="182" y="'+(H0-100*k+4)+'" class="lb">мл</text></svg>';
+  return s;
+}
+
+/* ============ ЧАСТЬ 1 ============ */
+var LT1={1:'Понятия, величины, единицы',2:'Формулы и приборы ↔ величины',3:'Распознавание явления',4:'Текст с пропусками',5:'Объяснение явления',6:'Расчёт: механика (движение, силы)',7:'Расчёт: механика (энергия, импульс, давление)',8:'Расчёт: тепловые явления',9:'Расчёт: электрический ток',10:'Расчёт: электромагнитные явления',11:'Строение атома и ядра',12:'Изменение величин: механика, теплота',13:'Изменение величин: электричество, оптика, ядро',14:'Графики и таблицы: 2 верных из 5',15:'Измерения, погрешность, опыты',16:'Выводы по опытам: 2 верных из 5'};
+var PTS1={1:2,2:2,3:1,4:2,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:2,13:2,14:2,15:1,16:2};
+var CHG=['увеличивается','уменьшается','не изменяется'];
+
+var P1=[
+{id:'1a',line:1,type:'seq',q:'Установите соответствие между физическими величинами и их единицами в СИ.',left:['мощность','давление','импульс тела'],right:['Н·с','Вт','Дж','Па','Н'],ans:'241',
+ expl:'Мощность — ватт (Вт = Дж/с). Давление — паскаль (Па = Н/м²). Импульс p = mv, его единица кг·м/с = Н·с. Лишние: джоуль (работа, энергия) и ньютон (сила).'},
+{id:'1b',line:1,type:'seq',q:'Установите соответствие между физическими понятиями и их примерами.',left:['физическая величина','единица физической величины','прибор для измерения величины'],right:['барометр','диффузия','ватт','сила тока','молекула'],ans:'431',
+ expl:'Сила тока — физическая величина (её можно измерить и выразить числом). Ватт — единица мощности. Барометр измеряет атмосферное давление. Диффузия — это явление, молекула — частица вещества.'},
+{id:'1c',line:1,type:'seq',q:'Установите соответствие между физическими величинами и формулами для их расчёта. Q — количество теплоты, m — масса, Δt — изменение температуры, c — удельная теплоёмкость, q — удельная теплота сгорания, λ — удельная теплота плавления.',left:['удельная теплоёмкость вещества','количество теплоты при полном сгорании топлива','удельная теплота парообразования'],right:['Q / (mΔt)','qm','cmΔt','Q / m, где Q — теплота, полученная жидкостью при кипении','λm'],ans:'124',
+ expl:'c = Q/(mΔt) — сколько теплоты нужно, чтобы нагреть 1 кг на 1 °С. При сгорании Q = qm. Удельная теплота парообразования L = Q/m — энергия на превращение 1 кг жидкости в пар при кипении. cmΔt — теплота нагревания, λm — теплота плавления.'},
+{id:'2a',line:2,type:'seq',q:'Установите соответствие между приборами и физическими величинами, которые они измеряют.',left:['манометр','динамометр','гигрометр (психрометр)'],right:['сила','давление газа или жидкости в сосуде','атмосферное давление','влажность воздуха','масса'],ans:'214',
+ expl:'Манометр измеряет давление газа или жидкости в закрытом сосуде (атмосферное давление — барометр). Динамометр — силу. Гигрометр и психрометр — влажность воздуха. Массу измеряют весами.'},
+{id:'2b',line:2,type:'seq',q:'Установите соответствие между формулами и физическими величинами. U — напряжение, I — сила тока, q — электрический заряд, t — время.',left:['U / I','U · I','q / t'],right:['сила тока','мощность тока','электрическое сопротивление','работа тока','напряжение'],ans:'321',
+ expl:'R = U/I (из закона Ома), P = UI, I = q/t. Работа тока A = UIt, напряжение U = A/q — их в левом столбце нет.'},
+{id:'3a',line:3,type:'single',q:'Выйдя из воды в жаркий день, человек чувствует прохладу, особенно на ветру. Какое явление это объясняет?',opts:['конденсация','испарение','теплопроводность','конвекция'],ans:'2',
+ expl:'Вода с кожи испаряется. Испарение уносит самые быстрые молекулы, поэтому оставшаяся жидкость и кожа охлаждаются. Ветер уносит пар и ускоряет испарение.'},
+{id:'3b',line:3,type:'single',q:'Пластмассовая расчёска, которой провели по сухим волосам, притягивает мелкие кусочки бумаги. Как называется это явление?',opts:['электромагнитная индукция','намагничивание','электризация тел','инерция'],ans:'3',
+ expl:'При трении расчёска и волосы обмениваются электронами и получают заряды разного знака — это электризация. Заряженное тело притягивает лёгкие незаряженные предметы.'},
+{id:'3c',line:3,type:'single',q:'При резком торможении автобуса стоящие пассажиры отклоняются вперёд. Какое явление это объясняет?',opts:['инерция','диффузия','резонанс','невесомость'],ans:'1',
+ expl:'Автобус тормозит, а тела пассажиров стремятся сохранить прежнюю скорость — это инерция.'},
+{id:'4a',line:4,type:'seq',n:4,q:'Прочитайте текст и вставьте на место пропусков слова из списка. Каждое слово используется не больше одного раза.<div class="quote">Воду в кастрюле нагревают на плите. Нижние слои воды нагреваются, их плотность <b>(А)</b>, и они поднимаются вверх, а холодные опускаются вниз. Такой вид теплопередачи называется <b>(Б)</b>. Когда вода закипает, её температура <b>(В)</b>, хотя плита продолжает передавать воде энергию. Эта энергия расходуется на <b>(Г)</b>.</div>',right:['увеличивается','уменьшается','не изменяется','конвекция','теплопроводность','излучение','парообразование','увеличение скорости движения молекул'],ans:'2437',
+ expl:'При нагревании вода расширяется, её плотность уменьшается — тёплые слои всплывают: это конвекция. При кипении температура постоянна, а подводимая энергия идёт на парообразование (разрыв связей между молекулами), а не на ускорение молекул.'},
+{id:'4b',line:4,type:'seq',n:4,q:'Прочитайте текст и вставьте на место пропусков слова из списка. Каждое слово используется не больше одного раза.<div class="quote">Под проводом, по которому не течёт ток, поместили магнитную стрелку. Когда цепь замкнули, стрелка <b>(А)</b>. Это доказывает, что вокруг проводника с током существует <b>(Б)</b>. Направление линий этого поля определяют по правилу <b>(В)</b>. Если изменить направление тока на противоположное, стрелка развернётся <b>(Г)</b>.</div>',right:['осталась неподвижной','повернулась','электрическое поле','магнитное поле','буравчика (правого винта)','левой руки','в противоположную сторону','на 90° к прежнему положению'],ans:'2457',
+ expl:'Это опыт Эрстеда: ток создаёт магнитное поле, и стрелка поворачивается. Направление линий магнитного поля тока находят по правилу буравчика (правило левой руки — для силы, действующей на проводник с током в поле). При смене направления тока поле меняет направление, и стрелка разворачивается в противоположную сторону.'},
+{id:'5a',line:5,type:'single',q:'Горячий чай в металлической кружке остывает быстрее, чем в фарфоровой такой же формы. Выберите верное объяснение.',opts:['теплопроводность металла больше, чем у фарфора, поэтому через стенки быстрее уходит тепло','плотность металла меньше плотности фарфора','металл совсем не излучает энергию','фарфор совсем не проводит тепло'],ans:'1',
+ expl:'Металлы — хорошие проводники тепла: свободные электроны быстро переносят энергию. Фарфор проводит тепло хуже (но не «совсем не проводит»), поэтому чай в нём остывает медленнее.'},
+{id:'5b',line:5,type:'single',q:'Почему воздушный шарик, наполненный гелием, поднимается вверх?',opts:['на шарик в воздухе не действует сила тяжести','выталкивающая сила больше силы тяжести шарика с гелием, потому что плотность гелия намного меньше плотности воздуха','молекулы гелия движутся быстрее молекул воздуха и «толкают» шарик вверх','гелий притягивается облаками'],ans:'2',
+ expl:'На шарик действует сила Архимеда Fₐ = ρ<sub>возд</sub>gV. Масса гелия мала, поэтому сила тяжести шарика меньше Fₐ, и он всплывает — как пробка в воде.'},
+{id:'6a',line:6,type:'num',q:'Автомобиль трогается с места и движется равноускоренно. Через 10 с его скорость стала 20 м/с. Какой путь прошёл автомобиль за это время?',ans:100,unit:'м',
+ expl:'a = (v − v₀)/t = 20/10 = 2 м/с². s = at²/2 = 2·100/2 = 100 м.<br>Короче: при разгоне с нуля s = (v₀ + v)/2 · t = 10 · 10 = 100 м.'},
+{id:'6b',line:6,type:'num',q:'Пружину жёсткостью 200 Н/м растянули на 5 см. Чему равна сила упругости?',ans:10,unit:'Н',
+ expl:'Закон Гука: F = kx. Переводим в СИ: 5 см = 0,05 м. F = 200 · 0,05 = 10 Н.'},
+{id:'7a',line:7,type:'num',q:'Камень массой 0,5 кг бросили вертикально вверх со скоростью 10 м/с. Чему равна его потенциальная энергия в верхней точке траектории (относительно точки броска)? Сопротивлением воздуха пренебречь.',ans:25,unit:'Дж',
+ expl:'В верхней точке скорость равна нулю — вся кинетическая энергия перешла в потенциальную: Eп = mv²/2 = 0,5 · 100 / 2 = 25 Дж.'},
+{id:'7b',line:7,type:'num',q:'Брусок объёмом 200 см³ полностью погружён в воду. Чему равна выталкивающая сила? Плотность воды 1000 кг/м³.',ans:2,unit:'Н',
+ expl:'200 см³ = 200 · 10⁻⁶ м³ = 2 · 10⁻⁴ м³.<br>Fₐ = ρgV = 1000 · 10 · 2 · 10⁻⁴ = 2 Н.'},
+{id:'7c',line:7,type:'num',q:'Мальчик массой 50 кг, бегущий со скоростью 4 м/с, запрыгивает на неподвижную тележку массой 30 кг. С какой скоростью будут двигаться мальчик с тележкой? Трением пренебречь.',ans:2.5,unit:'м/с',
+ expl:'Закон сохранения импульса: m₁v₁ = (m₁ + m₂)u.<br>u = 50 · 4 / 80 = 2,5 м/с.'},
+{id:'8a',line:8,type:'num',q:'Какое количество теплоты нужно, чтобы нагреть 2 кг воды от 20 °С до 70 °С? Удельная теплоёмкость воды 4200 Дж/(кг·°С). Ответ дайте в кДж.',ans:420,unit:'кДж',
+ expl:'Q = cm(t₂ − t₁) = 4200 · 2 · 50 = 420 000 Дж = 420 кДж.'},
+{id:'8b',line:8,type:'num',q:'Какое количество теплоты выделится при полном сгорании 200 г бензина? Удельная теплота сгорания бензина 46 МДж/кг. Ответ дайте в МДж.',ans:9.2,unit:'МДж',
+ expl:'200 г = 0,2 кг. Q = qm = 46 · 0,2 = 9,2 МДж.'},
+{id:'8c',line:8,type:'num',q:'Какое количество теплоты нужно, чтобы расплавить 3 кг льда, взятого при 0 °С? Удельная теплота плавления льда 330 кДж/кг. Ответ дайте в кДж.',ans:990,unit:'кДж',
+ expl:'Лёд уже при температуре плавления, нагревать его не нужно: Q = λm = 330 · 3 = 990 кДж.'},
+{id:'9a',line:9,type:'num',q:'Через резистор сопротивлением 20 Ом течёт ток 0,5 А. Каково напряжение на резисторе?',ans:10,unit:'В',
+ expl:'Закон Ома: U = IR = 0,5 · 20 = 10 В.'},
+{id:'9b',line:9,type:'num',q:'Два резистора сопротивлением 6 Ом и 3 Ом соединены параллельно. Чему равно сопротивление этого участка цепи?',ans:2,unit:'Ом',
+ expl:'Для двух параллельных резисторов R = R₁R₂/(R₁ + R₂) = 18/9 = 2 Ом.<br>Самопроверка: при параллельном соединении общее сопротивление меньше самого маленького.'},
+{id:'10a',line:10,type:'num',q:'Электрочайник мощностью 2 кВт работал 3 минуты. Какую работу совершил электрический ток? Ответ дайте в кДж.',ans:360,unit:'кДж',
+ expl:'A = Pt = 2000 Вт · 180 с = 360 000 Дж = 360 кДж. Минуты — в секунды!'},
+{id:'10b',line:10,type:'num',q:'Медный провод с площадью поперечного сечения 0,5 мм² имеет сопротивление 0,68 Ом. Какова длина провода? Удельное сопротивление меди 0,017 Ом·мм²/м.',ans:20,unit:'м',
+ expl:'R = ρl/S → l = RS/ρ = 0,68 · 0,5 / 0,017 = 20 м.<br>Мм² в м² переводить не нужно: ρ дано в Ом·мм²/м, и мм² сокращаются.'},
+{id:'10c',line:10,type:'num',q:'Радиостанция работает на частоте 100 МГц. Какова длина излучаемой волны? Скорость электромагнитных волн 3 · 10⁸ м/с.',ans:3,unit:'м',
+ expl:'λ = c/ν = 3 · 10⁸ / (100 · 10⁶) = 3 м.'},
+{id:'11a',line:11,type:'num',q:'Сколько нейтронов содержится в ядре атома урана '+nuc(235,92,'U')+'?',ans:143,unit:'',
+ expl:'Массовое число A = 235 — это протоны + нейтроны. Зарядовое число Z = 92 — протоны. N = A − Z = 235 − 92 = 143.'},
+{id:'11b',line:11,type:'num',q:'Ядро радия '+nuc(226,88,'Ra')+' испытало α-распад. Чему равно массовое число образовавшегося ядра?',ans:222,unit:'',
+ expl:'α-частица — ядро гелия '+nuc(4,2,'He')+'. Массовое число уменьшается на 4, заряд — на 2:<br>'+nuc(226,88,'Ra')+' → '+nuc(222,86,'Rn')+' + '+nuc(4,2,'He')+'.'},
+{id:'11c',line:11,type:'num',q:'Ядро углерода '+nuc(14,6,'C')+' испытывает β⁻-распад. Каково зарядовое число образовавшегося ядра?',ans:7,unit:'',
+ expl:'При β⁻-распаде нейтрон превращается в протон, вылетает электрон '+nuc(0,'−1','e')+'. Заряд ядра растёт на 1, массовое число не меняется:<br>'+nuc(14,6,'C')+' → '+nuc(14,7,'N')+' + '+nuc(0,'−1','e')+'.'},
+{id:'11d',line:11,type:'num',q:'Период полураспада радиоактивного изотопа — 8 суток. Сколько процентов ядер останется нераспавшимися через 24 суток?',ans:12.5,unit:'%',
+ expl:'24 сут = 3 периода полураспада. За каждый период остаётся половина: 100 % → 50 % → 25 % → 12,5 %.'},
+{id:'12a',line:12,type:'seq',q:'Мяч бросили вертикально вверх. Как изменяются при движении мяча вверх его кинетическая энергия и полная механическая энергия? Сопротивлением воздуха пренебречь.',left:['кинетическая энергия','полная механическая энергия'],right:CHG,ans:'23',
+ expl:'Скорость мяча уменьшается → Eк уменьшается. Без сопротивления воздуха полная механическая энергия сохраняется: кинетическая переходит в потенциальную.'},
+{id:'12b',line:12,type:'seq',q:'Лёд, взятый при 0 °С, нагревают, и он плавится. Как изменяются в процессе плавления температура и внутренняя энергия вещества?',left:['температура','внутренняя энергия'],right:CHG,ans:'31',
+ expl:'Во время плавления температура постоянна (горизонтальный участок графика), а внутренняя энергия растёт: подводимое тепло идёт на разрушение кристаллической решётки.'},
+{id:'12c',line:12,type:'seq',q:'Деревянный брусок плавает в пресной воде. Его переложили в солёную воду, плотность которой больше. Как изменятся выталкивающая сила, действующая на брусок, и объём погружённой части бруска?',left:['выталкивающая сила','объём погружённой части'],right:CHG,ans:'32',
+ expl:'Для плавающего тела Fₐ = mg. Сила тяжести не изменилась, значит, и Fₐ та же. Fₐ = ρ<sub>ж</sub>gV<sub>погр</sub>: при большей плотности жидкости для той же силы нужен меньший объём.'},
+{id:'13a',line:13,type:'seq',q:'Лампа и реостат включены последовательно в цепь с постоянным напряжением. Ползунок реостата сдвинули так, что его сопротивление уменьшилось. Как изменятся сила тока в цепи и мощность лампы? Сопротивление лампы считать постоянным.',left:['сила тока в цепи','мощность лампы'],right:CHG,ans:'11',
+ expl:'Общее сопротивление R = R<sub>л</sub> + R<sub>р</sub> уменьшилось → I = U/R увеличилась. Мощность лампы P = I²R<sub>л</sub> тоже увеличилась.'},
+{id:'13b',line:13,type:'seq',q:'Ядро испытывает β⁻-распад. Как изменяются зарядовое число ядра, число нейтронов в ядре и массовое число?',left:['зарядовое число','число нейтронов','массовое число'],right:CHG,ans:'123',
+ expl:'Нейтрон превращается в протон: Z увеличивается на 1, N уменьшается на 1, а A = Z + N не меняется.'},
+{id:'13c',line:13,type:'seq',q:'Луч света переходит из воздуха в стекло. Как изменяются скорость света и частота световой волны?',left:['скорость света','частота волны'],right:CHG,ans:'23',
+ expl:'Стекло оптически плотнее воздуха: v = c/n, n ≈ 1,5 → скорость уменьшается. Частота задаётся источником и при переходе в другую среду не меняется (меняется длина волны).'},
+{id:'14a',line:14,type:'multi2',fig:graph({xmin:0,xmax:16,xstep:2,ymin:-20,ymax:40,ystep:10,pts:[[0,-20],[2,0],[8,0],[16,40]],xl:'τ, мин',yl:'t, °С'}),
+ q:'На графике — зависимость температуры вещества от времени при нагревании. Вначале вещество было твёрдым. Мощность нагревателя постоянна, потерями пренебречь. Выберите два верных утверждения.',
+ opts:['В интервале от 2 до 8 мин вещество находилось только в твёрдом состоянии.','Температура плавления вещества равна 0 °С.','Во время плавления внутренняя энергия вещества не изменялась.','Удельная теплоёмкость вещества в твёрдом состоянии больше, чем в жидком.','Удельная теплоёмкость вещества в жидком состоянии в 2 раза больше, чем в твёрдом.'],ans:'25',
+ expl:'2–8 мин — горизонтальный участок: идёт плавление, вещество и твёрдое, и жидкое (1 — неверно). Температура плавления 0 °С (2 — верно). При плавлении внутренняя энергия растёт (3 — неверно).<br>Твёрдое: +20 °С за 2 мин (10 °С/мин). Жидкое: +40 °С за 8 мин (5 °С/мин). При одинаковом подводе тепла медленнее нагревается вещество с большей теплоёмкостью: c<sub>ж</sub> = 2c<sub>тв</sub> (4 — неверно, 5 — верно).'},
+{id:'14b',line:14,type:'multi2',fig:graph({xmin:0,xmax:12,xstep:2,ymin:0,ymax:10,ystep:2,pts:[[0,0],[4,8],[10,8],[12,0]],xl:'t, с',yl:'v, м/с'}),
+ q:'На графике — зависимость скорости тела от времени при прямолинейном движении. Выберите два верных утверждения.',
+ opts:['В интервале от 4 до 10 с тело покоилось.','Ускорение тела в интервале от 0 до 4 с равно 2 м/с².','Модуль ускорения при торможении меньше, чем при разгоне.','За интервал от 4 до 10 с тело прошло 48 м.','В интервале от 4 до 10 с равнодействующая сил, приложенных к телу, не равна нулю.'],ans:'24',
+ expl:'4–10 с: скорость постоянна (8 м/с) — тело движется равномерно (1 — неверно), равнодействующая равна нулю (5 — неверно). Разгон: a = 8/4 = 2 м/с² (2 — верно). Торможение: 8/2 = 4 м/с², это больше (3 — неверно). Путь — площадь под графиком: 8 · 6 = 48 м (4 — верно).'},
+{id:'15a',line:15,type:'pm',fig:beaker(65),q:'Запишите объём воды в мензурке с учётом погрешности измерения. Погрешность равна цене деления шкалы.',ans:[65,5],unit:'мл',
+ expl:'Цена деления: (40 − 20) мл / 4 деления = 5 мл. Уровень воды (по нижнему краю мениска) — 65 мл. Ответ: (65 ± 5) мл. В бланк пишут подряд: 655.'},
+{id:'15b',line:15,type:'single',q:'Ученик проверяет гипотезу: «Сила трения скольжения зависит от массы бруска». Брусок равномерно тянут динамометром по горизонтальной поверхности. Какую пару опытов нужно провести?',
+ opts:['один и тот же брусок тянут сначала по столу, затем по наждачной бумаге','брусок тянут по столу сначала без груза, затем с грузом сверху; поверхность одна и та же','брусок тянут по столу сначала на широкой грани, затем на узкой','два бруска разной массы тянут по разным поверхностям'],ans:'2',
+ expl:'Чтобы проверить влияние одной величины, меняют только её, а всё остальное оставляют прежним. В варианте 2 меняется только масса (сила давления на опору). В варианте 4 меняются сразу две величины — вывод сделать нельзя.'},
+{id:'16a',line:16,type:'multi2',q:'Ученик исследовал колебания груза на одной и той же пружине и получил: масса 100 г — период 0,63 с; 400 г — 1,26 с; 900 г — 1,88 с. Выберите два утверждения, которые соответствуют результатам опытов.',
+ opts:['Период колебаний не зависит от массы груза.','При увеличении массы груза в 4 раза период колебаний увеличивается в 2 раза.','Период колебаний прямо пропорционален массе груза.','Период колебаний зависит от жёсткости пружины.','При увеличении массы груза период колебаний увеличивается.'],ans:'25',
+ expl:'100 → 400 г (×4): 0,63 → 1,26 с (×2) — утверждение 2 верно, а прямой пропорциональности нет (3 — неверно). Период растёт с массой (5 — верно, 1 — неверно).<br>Ловушка: утверждение 4 физически верно, но жёсткость в опытах не меняли — из этих опытов оно не следует.'},
+{id:'16b',line:16,type:'multi2',q:'Брусок подвешен к динамометру. Показания: в воздухе — 2,0 Н; брусок погружён в воду наполовину — 1,6 Н; полностью на глубину 5 см — 1,2 Н; полностью на глубину 10 см — 1,2 Н. Выберите два утверждения, которые соответствуют результатам опытов.',
+ opts:['Выталкивающая сила зависит от глубины погружения полностью погружённого тела.','Выталкивающая сила увеличивается при увеличении объёма погружённой части тела.','Выталкивающая сила зависит от плотности жидкости.','При полном погружении на брусок действует выталкивающая сила 0,8 Н.','Выталкивающая сила зависит от массы тела.'],ans:'24',
+ expl:'Fₐ = P<sub>возд</sub> − P<sub>вода</sub>. Наполовину — 0,4 Н, полностью — 0,8 Н: сила растёт с объёмом погружённой части (2 и 4 — верно). На глубине 5 и 10 см сила одинакова (1 — неверно). Жидкость и брусок не меняли — 3 и 5 из опытов не следуют.'}
+];
+P1.forEach(function(t){t.pts=PTS1[t.line]});
+var P1M={};P1.forEach(function(t){P1M[t.id]=t});
+
+/* ============ ЧАСТЬ 2 ============ */
+var LT2={17:'Экспериментальное задание',18:'Качественная задача по тексту',19:'Качественная задача по ситуации',20:'Расчётная задача (повышенный уровень)',21:'Расчётная задача (высокий уровень)',22:'Комбинированная задача (2 раздела)'};
+var PTS2={17:3,18:2,19:2,20:3,21:3,22:3};
+var CRIT2={
+ 17:'<b>3 балла</b> — есть рисунок (схема), формула, верно снятые показания приборов и правильный результат (или вывод).<br><b>2 балла</b> — показания приборов верные, но в одном элементе (рисунок, формула, расчёт, вывод) ошибка или он пропущен.<br><b>1 балл</b> — верно записаны только показания приборов.<br><b>0 баллов</b> — неверно снято хотя бы одно прямое измерение.',
+ 18:'<b>2 балла</b> — верный ответ и полное объяснение со ссылкой на явления и законы.<br><b>1 балл</b> — верный ответ, но объяснение неполное или с неточностью; либо верные рассуждения без явного ответа.<br><b>0 баллов</b> — только ответ без объяснения или неверный ответ.',
+ 20:'<b>3 балла</b> — есть краткое условие (Дано, СИ), все нужные формулы, преобразования, расчёт и верный ответ с единицами.<br><b>2 балла</b> — решение верное, но ошибка в вычислениях/преобразованиях или пропущено «Дано».<br><b>1 балл</b> — записаны не все исходные формулы или в одной основной формуле ошибка.<br><b>0 баллов</b> — остальные случаи.'
+};
+CRIT2[19]=CRIT2[18];CRIT2[21]=CRIT2[20];CRIT2[22]=CRIT2[20];
+var P2=[
+{id:'17a',line:17,t:'Выталкивающая сила',q:'Используя динамометр, стакан с водой и цилиндр на нити, соберите установку для определения выталкивающей силы, действующей на цилиндр при полном погружении.<br><br>В бланке:<br>1) сделайте рисунок экспериментальной установки;<br>2) запишите формулу для расчёта выталкивающей силы;<br>3) укажите результаты измерений веса цилиндра в воздухе и в воде с учётом погрешности;<br>4) запишите численное значение выталкивающей силы.',
+ sol:'1) <b>Рисунок:</b> динамометр, на нём висит цилиндр, целиком опущенный в стакан с водой и не касающийся дна и стенок.<br>2) <b>Формула:</b> Fₐ = P₁ − P₂, где P₁ — вес цилиндра в воздухе, P₂ — в воде.<br>3) <b>Измерения (пример):</b> P₁ = (1,7 ± 0,1) Н; P₂ = (1,0 ± 0,1) Н. Погрешность — цена деления динамометра; на экзамене у тебя будут свои значения.<br>4) <b>Результат:</b> Fₐ = 1,7 − 1,0 = 0,7 Н.'},
+{id:'17b',line:17,t:'Сопротивление резистора',q:'Используя источник тока, вольтметр, амперметр, ключ, реостат, провода и резистор R, соберите установку для определения сопротивления резистора. Реостатом установите силу тока 0,4 А.<br><br>В бланке:<br>1) нарисуйте электрическую схему;<br>2) запишите формулу для расчёта сопротивления;<br>3) укажите результаты измерения силы тока и напряжения с учётом погрешности;<br>4) запишите численное значение сопротивления.',
+ sol:'1) <b>Схема:</b> источник, ключ, реостат, амперметр и резистор соединены последовательно; вольтметр подключён параллельно резистору.<br>2) <b>Формула:</b> R = U / I.<br>3) <b>Измерения (пример):</b> I = (0,40 ± 0,02) А; U = (2,4 ± 0,2) В — погрешность равна цене деления прибора.<br>4) <b>Результат:</b> R = 2,4 / 0,4 = 6 Ом.'},
+{id:'17c',line:17,t:'Сила упругости и удлинение пружины',q:'Используя штатив с муфтой и лапкой, пружину, линейку и три груза по 100 г, исследуйте зависимость силы упругости от удлинения пружины. Подвешивайте к пружине поочерёдно один, два и три груза.<br><br>В бланке:<br>1) сделайте рисунок установки;<br>2) запишите результаты измерений силы и удлинения для трёх случаев (таблица);<br>3) сделайте вывод о зависимости силы упругости от удлинения.',
+ sol:'1) <b>Рисунок:</b> пружина закреплена в лапке штатива, к ней подвешены грузы, рядом вертикально стоит линейка.<br>2) <b>Таблица (пример):</b> F = 1,0 Н → x = 2,5 см; F = 2,0 Н → x = 5,0 см; F = 3,0 Н → x = 7,5 см. Сила упругости при равновесии равна весу грузов (mg), погрешность линейки ± 0,1 см.<br>3) <b>Вывод:</b> при увеличении удлинения в 2 и в 3 раза сила упругости тоже увеличивается в 2 и в 3 раза — сила упругости прямо пропорциональна удлинению (закон Гука F = kx; здесь k ≈ 40 Н/м).'},
+{id:'18a',line:18,t:'Термос',q:'Прочитайте текст и ответьте на вопрос.<div class="quote">Термос — сосуд с двойными стеклянными стенками. Воздух между стенками откачан. Внутренние поверхности стенок покрыты тонким слоем серебра и блестят, как зеркало. Сверху сосуд плотно закрывается пробкой.</div><b>Вопрос:</b> почему горячий чай в термосе долго остаётся горячим? Ответ поясните.',
+ sol:'<b>Ответ:</b> термос сильно уменьшает все три вида теплопередачи.<br><b>Объяснение:</b> между стенками вакуум — там нет частиц, которые переносили бы энергию, поэтому почти нет теплопроводности и конвекции. Зеркальные (посеребрённые) стенки отражают тепловое излучение обратно внутрь. Пробка не даёт тёплому воздуху и пару уходить наружу.'},
+{id:'18b',line:18,t:'Радуга',q:'Прочитайте текст и ответьте на вопрос.<div class="quote">Белый свет — смесь волн разных цветов. Показатель преломления воды немного различается для разных цветов: для фиолетового света он больше, чем для красного. Поэтому в каплях дождя белый свет разлагается в спектр — это называется дисперсией. Радугу видно, только если Солнце находится за спиной наблюдателя.</div><b>Вопрос:</b> какой луч — красный или фиолетовый — сильнее отклоняется от первоначального направления при преломлении в капле воды? Ответ поясните.',
+ sol:'<b>Ответ:</b> фиолетовый.<br><b>Объяснение:</b> чем больше показатель преломления среды для данного цвета, тем сильнее луч этого цвета меняет направление на границе воздух — вода. Для фиолетового света показатель преломления воды больше, чем для красного, значит, фиолетовый луч отклоняется сильнее.'},
+{id:'19a',line:19,t:'Шарики на льду',q:'Два шарика одинакового объёма — алюминиевый и медный — нагрели в кипящей воде до 100 °С и положили на большой кусок льда при 0 °С. Под каким шариком растает больше льда? Ответ поясните.<br><span class="muted">Справочно: алюминий — c = 920 Дж/(кг·°С), ρ = 2700 кг/м³; медь — c = 400 Дж/(кг·°С), ρ = 8900 кг/м³.</span>',
+ sol:'<b>Ответ:</b> под медным.<br><b>Объяснение:</b> остывая от 100 °С до 0 °С, шарик отдаёт льду Q = cmΔt = cρVΔt. Объём и Δt одинаковы, значит, сравниваем произведение cρ: алюминий 920 · 2700 ≈ 2,5 · 10⁶, медь 400 · 8900 ≈ 3,6 · 10⁶. Медный шарик отдаёт больше теплоты — под ним растает больше льда.<br><span class="muted">Ловушка: у меди теплоёмкость меньше, но масса при том же объёме в 3,3 раза больше.</span>'},
+{id:'19b',line:19,t:'Дверная ручка на морозе',q:'Зимой на улице металлическая ручка двери на ощупь кажется гораздо холоднее деревянной, хотя температура у них одинаковая. Почему? Ответ поясните.',
+ sol:'<b>Ответ:</b> металл быстрее отводит тепло от руки.<br><b>Объяснение:</b> ощущение холода зависит не от температуры предмета, а от того, как быстро рука теряет тепло. Теплопроводность металла намного больше, чем у дерева, поэтому металл быстро забирает энергию у кожи и место касания сильнее охлаждается. Дерево проводит тепло плохо — кожа под ним остывает медленно.'},
+{id:'19c',line:19,t:'Птица на проводе',q:'Почему птица, сидящая на одном неизолированном проводе линии электропередачи, не получает удара током? Ответ поясните.',
+ sol:'<b>Ответ:</b> напряжение между лапками птицы очень мало.<br><b>Объяснение:</b> птица касается одного провода в двух близких точках. Сопротивление участка провода между лапками ничтожно, поэтому напряжение на нём U = IR очень мало, и через тело птицы ток почти не идёт. Опасно коснуться одновременно двух проводов или провода и опоры — тогда к телу приложено большое напряжение.<br><span class="muted">Людям приближаться к проводам ЛЭП нельзя ни при каких условиях.</span>'},
+{id:'20a',line:20,t:'Газовая горелка',q:'Сколько природного газа нужно сжечь, чтобы нагреть 4 л воды от 20 °С до 100 °С, если КПД горелки 40 %? Удельная теплота сгорания газа 44 МДж/кг, удельная теплоёмкость воды 4200 Дж/(кг·°С), плотность воды 1000 кг/м³.',
+ sol:'<b>Дано:</b> V = 4 л → m = 4 кг; t₁ = 20 °С; t₂ = 100 °С; η = 0,4; q = 44 · 10⁶ Дж/кг.<br><b>Решение:</b><br>Полезная теплота: Q<sub>п</sub> = cm(t₂ − t₁) = 4200 · 4 · 80 = 1 344 000 Дж.<br>η = Q<sub>п</sub>/Q<sub>з</sub> → Q<sub>з</sub> = Q<sub>п</sub>/η = 3 360 000 Дж.<br>Q<sub>з</sub> = q·m<sub>г</sub> → m<sub>г</sub> = Q<sub>з</sub>/q = 3,36 · 10⁶ / 44 · 10⁶ ≈ 0,076 кг.<br><b>Ответ:</b> ≈ 76 г.'},
+{id:'20b',line:20,t:'Где Eк = Eп',q:'Тело брошено вертикально вверх со скоростью 20 м/с. На какой высоте его кинетическая энергия равна потенциальной? Сопротивлением воздуха пренебречь.',
+ sol:'<b>Дано:</b> v₀ = 20 м/с; g = 10 м/с²; Eк = Eп.<br><b>Решение:</b> по закону сохранения энергии mv₀²/2 = Eк + Eп. На искомой высоте Eк = Eп = mgh, значит mv₀²/2 = 2mgh.<br>h = v₀² / (4g) = 400 / 40 = 10 м.<br><b>Ответ:</b> 10 м.'},
+{id:'20c',line:20,t:'Смешанное соединение',q:'Резистор R₁ = 2 Ом соединён последовательно с участком из двух параллельных резисторов R₂ = 6 Ом и R₃ = 3 Ом. Напряжение на всей цепи 12 В. Найдите силу тока через резистор R₂.',
+ sol:'<b>Дано:</b> R₁ = 2 Ом; R₂ = 6 Ом; R₃ = 3 Ом; U = 12 В.<br><b>Решение:</b><br>R₂₃ = R₂R₃/(R₂ + R₃) = 18/9 = 2 Ом.<br>R = R₁ + R₂₃ = 4 Ом; I = U/R = 12/4 = 3 А.<br>U₂₃ = I·R₂₃ = 3 · 2 = 6 В; I₂ = U₂₃/R₂ = 6/6 = 1 А.<br><b>Ответ:</b> 1 А.'},
+{id:'21a',line:21,t:'Пуля и брусок',q:'Пуля массой 9 г, летящая горизонтально со скоростью 500 м/с, попадает в брусок массой 891 г, лежащий на гладком столе, и застревает в нём. Какое количество теплоты выделилось при ударе?',
+ sol:'<b>Дано:</b> m₁ = 0,009 кг; v = 500 м/с; m₂ = 0,891 кг.<br><b>Решение:</b> удар неупругий — импульс сохраняется, механическая энергия нет.<br>m₁v = (m₁ + m₂)u → u = 0,009 · 500 / 0,9 = 5 м/с.<br>E₁ = m₁v²/2 = 0,009 · 250 000 / 2 = 1125 Дж.<br>E₂ = (m₁ + m₂)u²/2 = 0,9 · 25 / 2 = 11,25 Дж.<br>Q = E₁ − E₂ ≈ 1114 Дж.<br><b>Ответ:</b> ≈ 1,1 кДж.'},
+{id:'21b',line:21,t:'Лёд в калориметре',q:'В калориметр с 200 г воды при 20 °С положили 100 г льда при 0 °С. Какая масса льда растает и какая температура установится? Потерями и теплоёмкостью калориметра пренебречь. c<sub>воды</sub> = 4200 Дж/(кг·°С), λ = 3,3 · 10⁵ Дж/кг.',
+ sol:'<b>Решение:</b> сначала проверим, хватит ли тепла воды, чтобы растопить весь лёд.<br>Вода, остывая до 0 °С, может отдать Q₁ = cmΔt = 4200 · 0,2 · 20 = 16 800 Дж.<br>Чтобы растопить весь лёд, нужно Q₂ = λm = 3,3 · 10⁵ · 0,1 = 33 000 Дж.<br>Q₁ &lt; Q₂ → растает только часть льда, температура смеси 0 °С.<br>m = Q₁/λ = 16 800 / 330 000 ≈ 0,051 кг.<br><b>Ответ:</b> растает ≈ 51 г льда, установится 0 °С.'},
+{id:'21c',line:21,t:'Лампа и добавочный резистор',q:'Лампа рассчитана на напряжение 6 В и мощность 3 Вт. Какое сопротивление нужно включить последовательно с лампой, чтобы она работала в нормальном режиме от источника 12 В? Какая мощность выделится на этом резисторе?',
+ sol:'<b>Решение:</b><br>Ток лампы: I = P/U = 3/6 = 0,5 А. При последовательном соединении ток через резистор тот же.<br>На резистор приходится U<sub>R</sub> = 12 − 6 = 6 В.<br>R = U<sub>R</sub>/I = 6/0,5 = 12 Ом; P<sub>R</sub> = U<sub>R</sub>·I = 6 · 0,5 = 3 Вт.<br><b>Ответ:</b> 12 Ом; 3 Вт.'},
+{id:'22a',line:22,t:'Нихромовый нагреватель',q:'Какой длины нихромовую проволоку сечением 0,2 мм² нужно взять для нагревателя, который при напряжении 220 В нагреет 1 л воды от 20 °С до 100 °С за 5 мин? КПД нагревателя 80 %. Удельное сопротивление нихрома 1,1 Ом·мм²/м, c<sub>воды</sub> = 4200 Дж/(кг·°С).',
+ sol:'<b>Дано:</b> S = 0,2 мм²; U = 220 В; m = 1 кг; Δt = 80 °С; t = 300 с; η = 0,8; ρ = 1,1 Ом·мм²/м.<br><b>Решение:</b><br>Q<sub>п</sub> = cmΔt = 4200 · 1 · 80 = 336 000 Дж.<br>Работа тока: A = Q<sub>п</sub>/η = 420 000 Дж.<br>Мощность: P = A/t = 420 000 / 300 = 1400 Вт.<br>P = U²/R → R = U²/P = 48 400 / 1400 ≈ 34,6 Ом.<br>R = ρl/S → l = RS/ρ = 34,6 · 0,2 / 1,1 ≈ 6,3 м.<br><b>Ответ:</b> ≈ 6,3 м.'},
+{id:'22b',line:22,t:'КПД электрочайника',q:'Электрический чайник за 10 мин нагревает 1,5 кг воды от 20 °С до 100 °С. Сила тока в нагревательном элементе 5 А, напряжение 220 В. Каков КПД чайника?',
+ sol:'<b>Решение:</b><br>Q<sub>п</sub> = cmΔt = 4200 · 1,5 · 80 = 504 000 Дж.<br>A = UIt = 220 · 5 · 600 = 660 000 Дж.<br>η = Q<sub>п</sub>/A = 504 000 / 660 000 ≈ 0,76.<br><b>Ответ:</b> ≈ 76 %.'},
+{id:'22c',line:22,t:'Свинцовая пуля',q:'Свинцовая пуля, летящая со скоростью 200 м/с, попадает в стену и застревает. На сколько градусов нагреется пуля, если на её нагревание пошло 60 % кинетической энергии? c<sub>свинца</sub> = 130 Дж/(кг·°С).',
+ sol:'<b>Решение:</b> 0,6 · mv²/2 = cmΔt. Масса сокращается!<br>Δt = 0,6 · v² / (2c) = 0,6 · 40 000 / 260 ≈ 92 °С.<br><b>Ответ:</b> ≈ 92 °С.'}
+];
+P2.forEach(function(t){t.pts=PTS2[t.line]});
+var P2M={};P2.forEach(function(t){P2M[t.id]=t});
+
+/* ============ ФОРМУЛЫ ============ */
+var SEC={mech:'Механика',heat:'Тепловые',el:'Электричество и оптика',quant:'Атом и ядро',const:'Константы'};
+var F=[
+['mech','Скорость равномерного движения','v = s / t','v — скорость (м/с), s — путь (м), t — время (с)','«Сколько метров за одну секунду».'],
+['mech','Средняя скорость','v<sub>ср</sub> = s<sub>весь</sub> / t<sub>всё</sub>','весь путь делим на всё время, включая остановки','Это НЕ среднее арифметическое скоростей — частая ловушка.'],
+['mech','Ускорение','a = (v − v<sub>0</sub>) / t','a — ускорение (м/с²), v₀ — начальная, v — конечная скорость','На сколько м/с меняется скорость каждую секунду.'],
+['mech','Скорость при равноускоренном движении','v = v<sub>0</sub> + at','','Та же формула ускорения, выраженная через v.'],
+['mech','Перемещение при равноускоренном движении','s = v<sub>0</sub>t + at²/2','если v₀ = 0: s = at²/2','Путь — площадь под графиком v(t).'],
+['mech','Перемещение без времени','s = (v² − v<sub>0</sub>²) / 2a','','Времени в условии нет — бери эту.'],
+['mech','Свободное падение (без начальной скорости)','h = gt²/2;  v = gt','g = 10 м/с²','Частный случай равноускоренного движения с a = g.'],
+['mech','Период и частота','T = t / N;  ν = 1 / T','N — число оборотов (колебаний); T (с), ν (Гц)','Период — время одного оборота, частота — число оборотов за секунду.'],
+['mech','Скорость при движении по окружности','v = 2πR / T','R — радиус (м)','За период тело проходит длину окружности 2πR.'],
+['mech','Центростремительное ускорение','a = v² / R','направлено к центру окружности',''],
+['mech','Плотность','ρ = m / V','ρ (кг/м³), m (кг), V (м³)','Масса одного кубометра. 1 г/см³ = 1000 кг/м³.'],
+['mech','Сила тяжести','F<sub>т</sub> = mg','F (Н), m (кг), g = 10 Н/кг',''],
+['mech','Закон Гука','F<sub>упр</sub> = kx','k — жёсткость (Н/м), x — удлинение (м)','Растянул в 2 раза сильнее — сила в 2 раза больше.'],
+['mech','Сила трения скольжения','F<sub>тр</sub> = μN','μ — коэффициент трения, N — сила реакции опоры (на горизонтали N = mg)',''],
+['mech','Второй закон Ньютона','F = ma','F — равнодействующая всех сил (Н)','Сила — причина ускорения, а не скорости.'],
+['mech','Третий закон Ньютона','F<sub>12</sub> = −F<sub>21</sub>','','Силы равны и противоположны, но приложены к РАЗНЫМ телам — поэтому не компенсируют друг друга.'],
+['mech','Закон всемирного тяготения','F = G·m<sub>1</sub>m<sub>2</sub> / r²','G = 6,67·10⁻¹¹ Н·м²/кг²','Расстояние в 2 раза больше — сила в 4 раза меньше.'],
+['mech','Вес тела','P = mg (опора неподвижна);  P = m(g + a) — лифт разгоняется вверх','',''],
+['mech','Импульс тела','p = mv','p (кг·м/с)','Векторная величина: направление как у скорости.'],
+['mech','Закон сохранения импульса','m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′','для замкнутой системы','Скорости — со знаком (направлением)!'],
+['mech','Механическая работа','A = Fs','сила направлена вдоль перемещения; A (Дж)','Сила перпендикулярна перемещению → работа равна нулю.'],
+['mech','Мощность','N = A / t = Fv','N (Вт)',''],
+['mech','Кинетическая энергия','E<sub>к</sub> = mv²/2','E (Дж)','Скорость в 2 раза больше — энергия в 4 раза больше.'],
+['mech','Потенциальная энергия поднятого тела','E<sub>п</sub> = mgh','h — высота над нулевым уровнем',''],
+['mech','Потенциальная энергия пружины','E<sub>п</sub> = kx²/2','',''],
+['mech','Закон сохранения механической энергии','E<sub>к1</sub> + E<sub>п1</sub> = E<sub>к2</sub> + E<sub>п2</sub>','','Работает только без трения и неупругих ударов.'],
+['mech','КПД механизма','η = A<sub>п</sub> / A<sub>з</sub> · 100 %','полезная работа / затраченная','Всегда меньше 100 %.'],
+['mech','Момент силы, правило рычага','M = Fl;  F<sub>1</sub>l<sub>1</sub> = F<sub>2</sub>l<sub>2</sub>','l — плечо: кратчайшее расстояние от оси до линии действия силы','Во сколько раз выигрываем в силе, во столько проигрываем в расстоянии.'],
+['mech','Давление','p = F / S','p (Па = Н/м²), S (м²)',''],
+['mech','Давление жидкости','p = ρgh','h — глубина, ρ — плотность жидкости','Не зависит от формы сосуда.'],
+['mech','Сила Архимеда','F<sub>А</sub> = ρ<sub>ж</sub>gV<sub>погр</sub>','ρ — плотность ЖИДКОСТИ, V — объём погружённой части тела',''],
+['mech','Условие плавания тел','F<sub>А</sub> = mg','','ρ тела &lt; ρ жидкости — всплывает; равны — плавает внутри; больше — тонет.'],
+['mech','Длина волны','λ = vT = v / ν','λ (м)',''],
+['mech','Период пружинного маятника','T = 2π√(m/k)','полезно знать','Масса в 4 раза больше — период в 2 раза больше.'],
+['mech','Период математического маятника','T = 2π√(l/g)','полезно знать','Не зависит от массы груза.'],
+['heat','Нагревание и охлаждение','Q = cm(t<sub>2</sub> − t<sub>1</sub>)','c — удельная теплоёмкость, Дж/(кг·°С)',''],
+['heat','Плавление и кристаллизация','Q = λm','λ — удельная теплота плавления (Дж/кг)','Во время плавления температура постоянна!'],
+['heat','Парообразование и конденсация','Q = Lm','L — удельная теплота парообразования (Дж/кг)','При кипении температура постоянна.'],
+['heat','Сгорание топлива','Q = qm','q — удельная теплота сгорания (Дж/кг)',''],
+['heat','Уравнение теплового баланса','Q<sub>отд</sub> = Q<sub>пол</sub>','','Сколько тепла отдало горячее тело, столько получило холодное (без потерь).'],
+['heat','КПД теплового двигателя','η = A<sub>п</sub> / Q<sub>н</sub> = (Q<sub>н</sub> − Q<sub>х</sub>) / Q<sub>н</sub>','Q<sub>н</sub> — теплота от нагревателя, Q<sub>х</sub> — отдано холодильнику',''],
+['heat','Относительная влажность воздуха','φ = ρ / ρ<sub>нас</sub> · 100 %','ρ — плотность водяного пара, ρ<sub>нас</sub> — насыщенного пара при той же температуре',''],
+['el','Закон Кулона','F = k·|q<sub>1</sub>||q<sub>2</sub>| / r²','k = 9·10⁹ Н·м²/Кл²','Как закон тяготения, только с зарядами.'],
+['el','Сила тока','I = q / t','I (А), q (Кл), t (с)',''],
+['el','Напряжение','U = A / q','U (В)','Работа поля по переносу заряда 1 Кл.'],
+['el','Сопротивление проводника','R = ρl / S','ρ — удельное сопротивление (Ом·мм²/м), l — длина, S — сечение','Длиннее — сопротивление больше, толще — меньше.'],
+['el','Закон Ома для участка цепи','I = U / R','','Треугольник: U сверху, I и R снизу.'],
+['el','Последовательное соединение','I = I<sub>1</sub> = I<sub>2</sub>;  U = U<sub>1</sub> + U<sub>2</sub>;  R = R<sub>1</sub> + R<sub>2</sub>','','Ток один и тот же, напряжения складываются.'],
+['el','Параллельное соединение','U = U<sub>1</sub> = U<sub>2</sub>;  I = I<sub>1</sub> + I<sub>2</sub>;  1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub>','для двух: R = R₁R₂ / (R₁ + R₂)','Общее сопротивление меньше самого маленького.'],
+['el','Работа электрического тока','A = UIt','A (Дж)',''],
+['el','Мощность электрического тока','P = UI = I²R = U²/R','P (Вт)','Подставь закон Ома в P = UI — получишь две другие.'],
+['el','Закон Джоуля — Ленца','Q = I²Rt','количество теплоты в проводнике с током',''],
+['el','Сила Ампера','F = BIl','проводник перпендикулярен линиям поля; B — индукция (Тл)','Направление — по правилу левой руки.'],
+['el','Скорость электромагнитной волны','c = λν','c = 3·10⁸ м/с',''],
+['el','Закон отражения света','α = β','угол падения равен углу отражения (от перпендикуляра!)',''],
+['el','Показатель преломления','n = c / v','','Во сколько раз в среде свет медленнее, чем в вакууме.'],
+['el','Оптическая сила линзы','D = 1 / F','D (дптр), F (м)','Собирающая: D &gt; 0; рассеивающая: D &lt; 0.'],
+['el','Формула тонкой линзы','1/F = 1/d + 1/f','d — от предмета до линзы, f — от линзы до изображения; полезно знать',''],
+['quant','Состав ядра','A = Z + N','A — массовое число, Z — число протонов (зарядовое), N — число нейтронов',''],
+['quant','Альфа-распад',nuc('A','Z','X')+' → '+nuc('A−4','Z−2','Y')+' + '+nuc(4,2,'He'),'','Массовое число −4, заряд −2.'],
+['quant','Бета-распад (β⁻)',nuc('A','Z','X')+' → '+nuc('A','Z+1','Y')+' + '+nuc(0,'−1','e'),'','Массовое число то же, заряд +1.'],
+['quant','Законы сохранения в ядерных реакциях','ΣA<sub>до</sub> = ΣA<sub>после</sub>;  ΣZ<sub>до</sub> = ΣZ<sub>после</sub>','','Сверху сумма сохраняется и снизу сумма сохраняется.'],
+['quant','Закон радиоактивного распада','N = N<sub>0</sub> · 2<sup>−t/T</sup>','T — период полураспада','За каждый период остаётся половина ядер.'],
+['const','Ускорение свободного падения','g = 10 м/с²','на ОГЭ берут 10',''],
+['const','Гравитационная постоянная','G = 6,67·10⁻¹¹ Н·м²/кг²','',''],
+['const','Коэффициент в законе Кулона','k = 9·10⁹ Н·м²/Кл²','',''],
+['const','Заряд электрона','e = −1,6·10⁻¹⁹ Кл','',''],
+['const','Скорость света в вакууме','c = 3·10⁸ м/с','',''],
+['const','Приставки','к = 10³, М = 10⁶, Г = 10⁹;  с = 10⁻², м = 10⁻³, мк = 10⁻⁶, н = 10⁻⁹','',''],
+['const','Частые переводы единиц','1 л = 10⁻³ м³;  1 см³ = 10⁻⁶ м³;  1 мм² = 10⁻⁶ м²;  72 км/ч = 20 м/с','км/ч → м/с: делим на 3,6','']
+].map(function(a,i){return {id:'f'+i,sec:a[0],n:a[1],f:a[2],v:a[3],m:a[4]}});
+var FM={};F.forEach(function(f){FM[f.id]=f});
+
+/* ============ ХРАНЕНИЕ ============ */
+var tg=window.Telegram&&window.Telegram.WebApp;
+var inTG=!!(tg&&tg.platform&&tg.platform!=='unknown');
+var KEY='oge_phys_v1';
+function blank(){return {p1:{},p2:{},p2txt:{},cards:{},newDay:0,newCnt:0,exams:[],ts:0}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');var b=blank();for(var k in o)b[k]=o[k];return b}catch(e){return blank()}}
+var S=load();
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)}
+var cloudOK=false;try{cloudOK=!!(inTG&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9'))}catch(e){}
+var cloudTimer;
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!cloudOK)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(function(){
+    var str=JSON.stringify({p1:S.p1,p2:S.p2,cards:S.cards,newDay:S.newDay,newCnt:S.newCnt,exams:S.exams,ts:S.ts});
+    var parts=[];for(var i=0;i<str.length;i+=3500)parts.push(str.slice(i,i+3500));
+    try{parts.forEach(function(p,i){tg.CloudStorage.setItem('s'+i,p)});tg.CloudStorage.setItem('n',String(parts.length))}catch(e){}
+  },1200)}
+function cloudLoad(){if(!cloudOK)return;try{tg.CloudStorage.getItem('n',function(err,n){n=parseInt(n,10);if(err||!n)return;
+  var keys=[];for(var i=0;i<n;i++)keys.push('s'+i);
+  tg.CloudStorage.getItems(keys,function(e2,vals){if(e2||!vals)return;try{var o=JSON.parse(keys.map(function(k){return vals[k]||''}).join(''));
+    if(o.ts&&o.ts>(S.ts||0)){for(var k in o)S[k]=o[k];localStorage.setItem(KEY,JSON.stringify(S));render()}}catch(e){}})})}catch(e){}}
+
+/* ============ УТИЛИТЫ ============ */
+function hap(t){try{if(!tg||!tg.HapticFeedback)return;if(t==='ok')tg.HapticFeedback.notificationOccurred('success');else if(t==='bad')tg.HapticFeedback.notificationOccurred('error');else if(t==='mid')tg.HapticFeedback.notificationOccurred('warning');else tg.HapticFeedback.selectionChanged()}catch(e){}}
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},1800)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function num(s){if(s==null)return null;s=String(s).replace(/\s/g,'').replace(',','.');if(s===''||isNaN(+s))return null;return +s}
+function letters(t){return 'АБВГД'.slice(0,t.n||t.left.length).split('')}
+function plural(n,a,b,c){var m=n%10,h=n%100;return (m===1&&h!==11)?a:(m>=2&&m<=4&&(h<10||h>=20))?b:c}
+
+function initInp(t){if(t.type==='seq')return letters(t).map(function(){return null});if(t.type==='multi2')return [];if(t.type==='pm')return ['',''];if(t.type==='num')return '';return null}
+function grade(t,x){var max=t.pts;
+  if(t.type==='single')return x===t.ans?max:0;
+  if(t.type==='seq'){var m=0;for(var k=0;k<t.ans.length;k++)if(String(x[k]==null?'':x[k])!==t.ans[k])m++;return m===0?max:(m===1&&max===2?1:0)}
+  if(t.type==='multi2'){var A=t.ans.split(''),c=x.filter(function(d){return A.indexOf(d)>=0}).length,w=x.length-c,err=Math.max(A.length-c,w);return err===0?max:(err===1&&max===2?1:0)}
+  if(t.type==='num'){var v=num(x);return v!==null&&Math.abs(v-t.ans)<=1e-6*Math.max(1,Math.abs(t.ans))?max:0}
+  if(t.type==='pm'){var a=num(x[0]),b=num(x[1]);return a!==null&&b!==null&&Math.abs(a-t.ans[0])<1e-9&&Math.abs(b-t.ans[1])<1e-9?max:0}
+  return 0}
+function fmtAns(t,x){if(t.type==='seq')return x.map(function(d){return d==null?'–':d}).join('');if(t.type==='multi2')return x.slice().sort().join('')||'—';if(t.type==='pm')return (x[0]||'?')+' ± '+(x[1]||'?');if(t.type==='num')return x?String(x).replace('.',','):'—';return x||'—'}
+function rightAns(t){if(t.type==='num')return fN(t.ans);if(t.type==='pm')return t.ans[0]+' ± '+t.ans[1];return t.ans}
+function empty(t,x){if(t.type==='seq')return x.every(function(d){return d==null});if(t.type==='multi2')return !x.length;if(t.type==='pm')return !x[0]&&!x[1];return x==null||x===''}
+
+/* ============ КАРТОЧКИ (ЛЕЙТНЕР) ============ */
+var IV=[0,1,3,7,14,30],NEW_PER_DAY=8;
+function newLeft(){return S.newDay===today()?Math.max(0,NEW_PER_DAY-S.newCnt):NEW_PER_DAY}
+function cardQueue(sec){var d=today(),due=[],fresh=[];
+  F.forEach(function(f){if(sec&&sec!=='all'&&f.sec!==sec)return;var c=S.cards[f.id];if(!c)fresh.push(f.id);else if(c[1]<=d)due.push(f.id)});
+  return shuffle(due).concat(fresh.slice(0,newLeft()))}
+function rate(id,r){var c=S.cards[id]||[0,0],box=c[0];
+  if(box===0){if(S.newDay!==today()){S.newDay=today();S.newCnt=0}S.newCnt++}
+  if(r===0)box=1;else if(r===1)box=Math.max(1,box);else box=Math.min(5,box+1);
+  S.cards[id]=[box,today()+(r===0?0:(r===1?1:IV[box]))];save()}
+function boxCounts(){var b=[0,0,0,0,0,0];F.forEach(function(f){var c=S.cards[f.id];b[c?c[0]:0]++});return b}
+
+/* ============ РОУТЕР ============ */
+var stack=[{v:'home'}],tab='home';
+function cur(){return stack[stack.length-1]}
+function go(v){stack.push(v);render();scrollTo(0,0)}
+function back(){if(stack.length>1){stack.pop();render()}}
+function setTab(t){tab=t;stack=[{v:t}];render();scrollTo(0,0)}
+var TITLES={home:'Физика ОГЭ',p1:'Часть 1 · задания 1–16',p2:'Часть 2 · задания 17–22',f:'Формулы',learn:'Как учить формулы',task:'Задание',p2task:'Часть 2',cards:'Карточки',examRes:'Результат пробника'};
+function render(){var V=cur();var h=VIEWS[V.v](V);document.getElementById('app').innerHTML=h;
+  document.getElementById('ttl').textContent=V.title||TITLES[V.v]||'';
+  var bk=document.querySelector('.back');bk.classList.toggle('on',stack.length>1);
+  [].forEach.call(document.querySelectorAll('nav.tabs button'),function(b){b.classList.toggle('on',b.dataset.t===tab)});
+  if(inTG){try{if(stack.length>1)tg.BackButton.show();else tg.BackButton.hide()}catch(e){}}
+  if(V.after)V.after()}
+
+/* ============ ЭКРАНЫ ============ */
+var VIEWS={};
+function p1Stats(){var done=0,pts=0,max=0;P1.forEach(function(t){var r=S.p1[t.id];if(r){done++;pts+=r.s;max+=t.pts}});return {done:done,pct:max?Math.round(pts/max*100):0}}
+function lineStat(l){var ts=P1.filter(function(t){return t.line===l}),ok=0,tried=0,p=0,m=0;ts.forEach(function(t){var r=S.p1[t.id];if(r){tried++;p+=r.s;m+=t.pts;if(r.s===t.pts)ok++}});return {n:ts.length,ok:ok,tried:tried,ratio:m?p/m:null}}
+function dueCount(){return cardQueue('all').length}
+
+VIEWS.home=function(){var st=p1Stats(),bc=boxCounts(),learned=bc[3]+bc[4]+bc[5],dc=dueCount();
+  var last=S.exams.length?S.exams[S.exams.length-1]:null;
+  var weak=[];for(var l=1;l<=16;l++){var s=lineStat(l);if(s.tried&&s.ratio<0.6)weak.push(l)}
+  var h='<div class="hero"><svg class="atom" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><ellipse cx="50" cy="50" rx="46" ry="17"/><ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="6" fill="#fff"/></svg>'+
+   '<h2>Физика ОГЭ</h2><p>Тренажёр: задачи обеих частей, все формулы и система, как их выучить</p>'+
+   '<div class="pills"><span class="pill">22 задания</span><span class="pill">180 минут</span><span class="pill">максимум 39 баллов</span></div></div>';
+  h+='<div class="stats"><div class="stat"><b>'+st.done+'/'+P1.length+'</b><span>задач ч.1 решено</span></div><div class="stat"><b>'+st.pct+'%</b><span>точность</span></div><div class="stat"><b>'+learned+'/'+F.length+'</b><span>формул выучено</span></div></div>';
+  h+='<button class="btn" data-act="cards" data-sec="all">Карточки формул на сегодня'+(dc?' · '+dc:' ✓')+'</button>';
+  h+='<div class="row2"><button class="btn sec" data-act="rand">Случайная задача</button><button class="btn sec" data-act="exam">Пробник ч.1</button></div>';
+  if(last)h+='<div class="card"><div class="muted">Последний пробник части 1</div><div style="font-size:22px;font-weight:700">'+last.s+' из 23</div><div class="bar"><i style="width:'+Math.round(last.s/23*100)+'%"></i></div></div>';
+  if(weak.length)h+='<div class="card"><b>Подтянуть</b><div class="muted small" style="margin:2px 0 8px">Линии, где меньше 60 % баллов</div>'+weak.map(function(l){return '<button class="tag" style="border:0;padding:6px 10px;margin:3px" data-act="line" data-l="'+l+'">№'+l+' · '+LT1[l]+'</button>'}).join('')+'</div>';
+  h+='<div class="h">Как устроен экзамен</div><div class="card"><div><b>Часть 1</b> — задания 1–16, краткий ответ, 23 балла. Проверяет компьютер.</div><div style="margin-top:8px"><b>Часть 2</b> — задания 17–22, развёрнутое решение, 16 баллов: лабораторная работа на реальном оборудовании (17), две качественные задачи (18, 19) и три расчётные (20–22).</div>'+
+   '<div style="margin-top:10px" class="muted small">Рекомендованная шкала ФИПИ: «3» — от 10 баллов, «4» — от 20, «5» — от 30 (регион может уточнять). Можно взять линейку и непрограммируемый калькулятор, справочные данные есть в КИМ, а формулы — нет: их нужно знать.</div></div>';
+  h+='<div class="muted small" style="text-align:center;margin:14px 0 4px">Структура — по материалам ФИПИ 2026. Прогресс сохраняется'+(cloudOK?' в Telegram и доступен на всех устройствах':' на этом устройстве')+'.</div>';
+  return h};
+
+VIEWS.p1=function(){var h='<button class="btn" data-act="exam">Пробник: 16 заданий, как на экзамене</button>';
+  if(S.exams.length){h+='<div class="muted small" style="margin:0 4px 4px">Прошлые пробники: '+S.exams.slice(-5).map(function(e){return '<b>'+e.s+'</b>'}).join(' · ')+' из 23</div>'}
+  h+='<div class="card list">';
+  for(var l=1;l<=16;l++){var s=lineStat(l),cls=s.ok===s.n?'done':(s.tried?'part':'');
+    h+='<div class="it" data-act="line" data-l="'+l+'"><div class="num '+cls+'">'+l+'</div><div class="tx"><b>'+LT1[l]+'</b><span>'+PTS1[l]+' '+plural(PTS1[l],'балл','балла','баллов')+' · решено '+s.ok+' из '+s.n+'</span></div><div class="chev">›</div></div>'}
+  return h+'</div>'};
+
+function seqWidget(t,V,lock){var L=letters(t),h='<div class="cols">';
+  if(t.left)h+='<div class="muted small">Величины / понятия</div><div class="lst">'+t.left.map(function(x,i){return '<div><b>'+L[i]+')</b> '+x+'</div>'}).join('')+'</div>';
+  h+='<div class="muted small">'+(t.line===12||t.line===13?'Характер изменения':(t.line===4?'Список слов':'Варианты'))+'</div><div class="lst">'+t.right.map(function(x,i){return '<div><b>'+(i+1)+')</b> '+x+'</div>'}).join('')+'</div></div>';
+  h+='<div class="muted small" style="margin-top:4px">Ответ — для каждой буквы выбери цифру:</div>';
+  L.forEach(function(l,i){h+='<div class="seqrow"><span class="L">'+l+'</span><div class="chips">';
+    for(var d=1;d<=t.right.length;d++){var sel=V.inp[i]===String(d);h+='<button class="dg'+(sel?' sel':'')+'" '+(lock?'disabled':'data-act="seq" data-i="'+i+'" data-d="'+d+'"')+'>'+d+'</button>'}
+    h+='</div></div>'});
+  return h}
+function optWidget(t,V,lock,multi){return t.opts.map(function(o,i){var d=String(i+1),sel=multi?V.inp.indexOf(d)>=0:V.inp===d,cls='';
+    if(lock){var right=t.ans.indexOf(d)>=0;if(right)cls=' right';else if(sel)cls=' wrong'}
+    return '<button class="opt'+(sel?' sel':'')+cls+'" '+(lock?'':'data-act="'+(multi?'multi':'single')+'" data-d="'+d+'"')+'><span class="d">'+d+'</span><span>'+o+'</span></button>'}).join('')}
+function widget(t,V,lock){
+  if(t.type==='seq')return seqWidget(t,V,lock);
+  if(t.type==='single')return optWidget(t,V,lock,false);
+  if(t.type==='multi2')return '<div class="muted small">Выбери два варианта (порядок не важен)</div>'+optWidget(t,V,lock,true);
+  if(t.type==='num')return '<div class="inp"><input inputmode="decimal" autocomplete="off" placeholder="Ответ" data-inp="num" value="'+String(V.inp||'').replace(/"/g,'&quot;')+'" '+(lock?'disabled':'')+'><span class="u">'+(t.unit||'')+'</span></div>';
+  if(t.type==='pm')return '<div class="inp"><input inputmode="decimal" placeholder="значение" data-inp="pm0" value="'+V.inp[0]+'" '+(lock?'disabled':'')+'><span class="pm">±</span><input inputmode="decimal" placeholder="погрешность" data-inp="pm1" value="'+V.inp[1]+'" '+(lock?'disabled':'')+'><span class="u">'+t.unit+'</span></div>';
+  return ''}
+var HINTS={seq:'В бланк — цифры подряд, без пробелов и запятых.',single:'В бланк — одна цифра.',multi2:'В бланк — две цифры, порядок не важен.',num:'В бланк — только число в указанных единицах; дробь — через запятую.',pm:'В бланк — значение и погрешность подряд, без пробелов.'};
+
+VIEWS.task=function(V){var id=V.ids[V.i],t=P1M[id];
+  if(V.mode==='exam'){V.inputs=V.inputs||{};if(!V.inputs[id])V.inputs[id]=initInp(t);V.inp=V.inputs[id]}
+  else if(!V.inp)V.inp=initInp(t);
+  V.title=(V.mode==='exam'?'Пробник · ':'')+'Задание '+t.line;
+  var lock=V.checked,h='';
+  if(V.mode==='exam'){h+='<div class="muted small">Вопрос '+(V.i+1)+' из '+V.ids.length+'</div><div class="bar"><i style="width:'+Math.round(V.i/V.ids.length*100)+'%"></i></div>'}
+  else if(V.ids.length>1){h+='<div class="navq"><button data-act="prev" '+(V.i===0?'disabled':'')+'>‹</button><div class="dots">'+V.ids.map(function(x,i){var r=S.p1[x];return '<i class="'+(i===V.i?'on':(r&&r.s===P1M[x].pts?'ok':''))+'"></i>'}).join('')+'</div><button data-act="next" '+(V.i===V.ids.length-1?'disabled':'')+'>›</button></div>'}
+  h+='<div class="card"><div style="margin-bottom:8px"><span class="tag">№'+t.line+'</span><span class="tag">'+t.pts+' '+plural(t.pts,'балл','балла','баллов')+'</span><span class="tag">'+LT1[t.line]+'</span></div>';
+  h+='<div class="q">'+t.q+'</div>'+(t.fig?'<div class="fig">'+t.fig+'</div>':'')+widget(t,V,lock)+'</div>';
+  if(V.mode==='exam'){var lastQ=V.i===V.ids.length-1;
+    h+='<button class="btn" data-act="exnext">'+(lastQ?'Завершить и посмотреть результат':'Дальше →')+'</button><div class="muted small" style="text-align:center">'+HINTS[t.type]+'</div>';return h}
+  if(!lock){h+='<button class="btn" data-act="check">Проверить</button><div class="muted small" style="text-align:center">'+HINTS[t.type]+'</div>';return h}
+  var r=V.res,cls=r===t.pts?'ok':(r>0?'mid':'bad');
+  h+='<div class="res '+cls+'"><b class="big">'+(r===t.pts?'✓ Верно':(r>0?'◐ Частично':'✗ Неверно'))+'</b> — '+r+' из '+t.pts+'<div class="small" style="margin-top:4px">Твой ответ: <b>'+fmtAns(t,V.inp)+'</b> · Правильный: <b>'+rightAns(t)+'</b></div></div>';
+  h+='<div class="card expl"><b>Разбор</b><div style="margin-top:6px">'+t.expl+'</div></div>';
+  if(V.mode==='review')return h;
+  if(V.mode==='random')h+='<button class="btn" data-act="rand2">Следующая случайная →</button>';
+  else if(V.i<V.ids.length-1)h+='<button class="btn" data-act="next">Следующее задание →</button>';
+  else h+='<button class="btn" data-act="back">К списку линий</button>';
+  h+='<button class="btn ghost" data-act="retry">Решить заново</button>';
+  return h};
+
+VIEWS.examRes=function(V){var sum=0;V.ids.forEach(function(id){sum+=V.scores[id]});
+  var mark=sum>=20?'Уровень «4–5» по первой части':(sum>=10?'Уровень «3–4» по первой части':'Есть над чем поработать');
+  var h='<div class="card" style="text-align:center"><div class="muted">Первая часть</div><div style="font-size:40px;font-weight:800">'+sum+'<span style="font-size:20px;color:var(--hint)"> / 23</span></div><div class="bar"><i style="width:'+Math.round(sum/23*100)+'%"></i></div><div class="muted small" style="margin-top:6px">'+mark+'. Ещё 16 баллов — во второй части.</div></div>';
+  h+='<div class="card list">'+V.ids.map(function(id){var t=P1M[id],s=V.scores[id],cls=s===t.pts?'done':(s>0?'part':'');
+    return '<div class="it" data-act="review" data-id="'+id+'"><div class="num '+cls+'">'+t.line+'</div><div class="tx"><b>'+LT1[t.line]+'</b><span>'+s+' из '+t.pts+' · ответ: '+fmtAns(t,V.inputs[id])+'</span></div><div class="chev">›</div></div>'}).join('')+'</div>';
+  h+='<button class="btn" data-act="exam">Ещё один пробник</button>';
+  return h};
+
+VIEWS.p2=function(){var h='<div class="muted small" style="margin:2px 4px 6px">Здесь задачи с подробными решениями и критериями. Реши в тетради, потом открой решение и оцени себя.</div>';
+  for(var l=17;l<=22;l++){var ts=P2.filter(function(t){return t.line===l});
+    h+='<div class="h">№'+l+' · '+LT2[l]+' · '+PTS2[l]+' '+plural(PTS2[l],'балл','балла','баллов')+'</div><div class="card list">'+ts.map(function(t){var s=S.p2[t.id],cls=s==null?'':(s===t.pts?'done':'part');
+      return '<div class="it" data-act="p2" data-id="'+t.id+'"><div class="num '+cls+'">'+(s==null?l:s)+'</div><div class="tx"><b>'+t.t+'</b><span>'+(s==null?'не решено':'самооценка: '+s+' из '+t.pts)+'</span></div><div class="chev">›</div></div>'}).join('')+'</div>'}
+  h+='<div class="h">Как оформлять</div><div class="card small">'+OFORM+'</div>';
+  return h};
+var OFORM='<b>Расчётные (20–22):</b> «Дано» с переводом в СИ → формулы законов → вывод искомой величины в общем виде → подстановка чисел → ответ с единицами. Не пропускай промежуточные результаты.<br><br><b>Качественные (18–19):</b> сначала чёткий ответ («под медным», «фиолетовый»), затем цепочка: какое явление → какой закон/формула → почему из этого следует ответ. Ответ без объяснения — 0 баллов.<br><br><b>Лабораторная (17):</b> рисунок или схема, формула, прямые измерения с погрешностью (цена деления), расчёт или вывод. Неверно снятое показание прибора обнуляет задание — снимай показания внимательно.';
+
+VIEWS.p2task=function(V){var t=P2M[V.id];V.title='Задание '+t.line;
+  var h='<div class="card"><div style="margin-bottom:8px"><span class="tag">№'+t.line+'</span><span class="tag">'+t.pts+' '+plural(t.pts,'балл','балла','баллов')+'</span></div><b style="font-size:17px">'+t.t+'</b><div class="q" style="margin-top:8px">'+t.q+'</div></div>';
+  if(t.line===17)h+='<div class="muted small" style="margin:0 4px">На экзамене это делают на реальном оборудовании. Здесь — образец оформления.</div>';
+  h+='<div class="card"><div class="muted small" style="margin-bottom:6px">Черновик (сохраняется)</div><textarea data-inp="p2txt" placeholder="Дано… Решение… Ответ…">'+(S.p2txt[t.id]||'').replace(/</g,'&lt;')+'</textarea></div>';
+  if(!V.show)return h+'<button class="btn" data-act="show">Показать решение</button>';
+  h+='<div class="card expl"><b>Решение</b><div style="margin-top:6px">'+t.sol+'</div></div>';
+  h+='<div class="card small"><b>Критерии</b><div style="margin-top:6px">'+CRIT2[t.line]+'</div><div class="muted" style="margin-top:6px">Упрощённо; точные формулировки — в демоверсии ФИПИ.</div></div>';
+  h+='<div class="card"><b>Сколько баллов ты бы получил(а)?</b><div class="sc">';
+  for(var s=0;s<=t.pts;s++)h+='<button class="'+(S.p2[t.id]===s?'sel':'')+'" data-act="self" data-s="'+s+'">'+s+'</button>';
+  h+='</div></div>';
+  var same=P2.filter(function(x){return x.line===t.line}),i=same.indexOf(t);
+  if(i<same.length-1)h+='<button class="btn sec" data-act="p2" data-id="'+same[i+1].id+'" data-rep="1">Следующая задача №'+t.line+' →</button>';
+  return h};
+
+function fCard(f){var c=S.cards[f.id],b=c?(c[0]>=3?'выучена':'коробка '+c[0]):'новая';
+  return '<details class="f"><summary><div class="nm"><span>'+f.n+'</span><span class="box">'+b+'</span></div><div class="fx">'+f.f+'</div></summary><div class="bd">'+(f.v?'<div>'+f.v+'</div>':'')+(f.m?'<div style="margin-top:4px"><b>Как запомнить:</b> '+f.m+'</div>':'')+'</div></details>'}
+function fList(V){var q=(V.q||'').toLowerCase().trim();var arr=F.filter(function(f){return (V.sec==='all'||f.sec===V.sec)&&(!q||(f.n+' '+f.f+' '+f.v).toLowerCase().indexOf(q)>=0)});
+  if(!arr.length)return '<div class="muted" style="text-align:center;margin:20px">Ничего не нашлось</div>';
+  var out='',last='';arr.forEach(function(f){if(V.sec==='all'&&f.sec!==last){out+='<div class="h">'+SEC[f.sec]+'</div>';last=f.sec}out+=fCard(f)});return out}
+VIEWS.f=function(V){V.sec=V.sec||'all';
+  var h='<div class="chipbar"><button class="'+(V.sec==='all'?'on':'')+'" data-act="fsec" data-s="all">Все</button>'+Object.keys(SEC).map(function(k){return '<button class="'+(V.sec===k?'on':'')+'" data-act="fsec" data-s="'+k+'">'+SEC[k]+'</button>'}).join('')+'</div>';
+  h+='<input class="search" placeholder="Поиск: «Ом», «давление», «Q =»…" data-inp="fq" value="'+(V.q||'').replace(/"/g,'&quot;')+'">';
+  h+='<button class="btn" data-act="cards" data-sec="'+V.sec+'">Учить карточками'+(V.sec!=='all'?': '+SEC[V.sec]:'')+'</button>';
+  h+='<div class="muted small" style="margin:2px 4px">Нажми на формулу — увидишь обозначения и подсказку, как запомнить.</div>';
+  return h+'<div id="flist">'+fList(V)+'</div>'};
+
+VIEWS.cards=function(V){
+  if(!V.q){V.q=V.free?shuffle(F.filter(function(f){return V.sec==='all'||f.sec===V.sec}).map(function(f){return f.id})):cardQueue(V.sec);V.i=0;V.rq={};V.st=[0,0,0]}
+  V.title='Карточки'+(V.sec&&V.sec!=='all'?' · '+SEC[V.sec]:'');
+  if(V.i>=V.q.length){var h='<div class="card" style="text-align:center;padding:24px 16px">';
+    if(!V.q.length)h+='<div style="font-size:40px">✓</div><b style="font-size:18px">На сегодня всё повторено</b><div class="muted" style="margin-top:6px">Новые формулы — до '+NEW_PER_DAY+' в день, повторения придут по расписанию. Мозгу нужны паузы между повторениями.</div>';
+    else h+='<div style="font-size:40px">🎉</div><b style="font-size:18px">Сессия завершена</b><div class="muted" style="margin-top:6px">Вспомнил: '+V.st[2]+' · с трудом: '+V.st[1]+' · не вспомнил: '+V.st[0]+'</div>';
+    h+='</div><button class="btn sec" data-act="cardsfree">Свободная тренировка (без расписания)</button><button class="btn ghost" data-act="back">Назад</button>';return h}
+  var f=FM[V.q[V.i]],h2='<div class="muted small">Карточка '+(V.i+1)+' из '+V.q.length+(V.free?' · свободный режим':'')+'</div><div class="bar"><i style="width:'+Math.round(V.i/V.q.length*100)+'%"></i></div>';
+  h2+='<div class="card flash"><div class="muted small">'+SEC[f.sec]+'</div><div class="nm">'+f.n+'</div>';
+  if(!V.flip)h2+='<div class="muted" style="margin-top:16px">Вспомни формулу и <b>запиши её на листе</b> (или проговори вслух), что означает каждая буква и в чём измеряется. Потом переверни.</div></div><button class="btn" data-act="flip">Показать ответ</button>';
+  else h2+='<div class="fx">'+f.f+'</div>'+(f.v?'<div class="vv">'+f.v+'</div>':'')+(f.m?'<div class="vv" style="margin-top:6px">💡 '+f.m+'</div>':'')+'</div><div class="rate"><button class="btn b0" data-act="rate" data-r="0">Не вспомнил</button><button class="btn b1" data-act="rate" data-r="1">С трудом</button><button class="btn b2" data-act="rate" data-r="2">Помню</button></div>';
+  return h2};
+
+VIEWS.learn=function(){var bc=boxCounts(),mx=Math.max.apply(null,bc.concat([1])),dc=dueCount();
+  var h='<div class="card"><b style="font-size:17px">Алгоритм: как выучить формулы надолго</b><ol class="steps" style="margin-top:12px">'+
+  '<li><b>Сначала пойми, потом запоминай</b><span>Прочитай формулу словами: «давление — это сила, делённая на площадь». Если можешь объяснить смысл своими словами — половина работы сделана.</span></li>'+
+  '<li><b>Выучи «паспорт» каждой буквы</b><span>Что обозначает и в чём измеряется. Формула без единиц — не знание: на экзамене ты не поймёшь, что куда подставлять.</span></li>'+
+  '<li><b>Проверяй единицами</b><span>Подставь единицы вместо букв: Па = Н/м², Дж = Н·м. Если единицы не сходятся — формула вспомнена неверно. Лучший детектор ошибок на экзамене.</span></li>'+
+  '<li><b>Учи «семьями», а не поштучно</b><span>Одна базовая формула + выводы из неё. P = UI и закон Ома дают P = I²R и P = U²/R. Ускорение → скорость → путь. Сила Архимеда → условие плавания.</span></li>'+
+  '<li><b>Вспоминай, а не перечитывай</b><span>Закрой, напиши по памяти, сверь. Перечитывание даёт иллюзию «я это знаю». Карточки в этом приложении построены именно так.</span></li>'+
+  '<li><b>Повторяй с растущими паузами</b><span>Через 1 день → 3 → 7 → 14 → 30. Тренажёр сам раскладывает формулы по «коробкам» (система Лейтнера): помнишь — формула уходит в следующую коробку и вернётся позже; забыл — вернётся завтра.</span></li>'+
+  '<li><b>Сразу применяй в задаче</b><span>Выучил формулу — реши 1–2 задачи части 1, где она нужна. Формула, которую применил, держится в разы дольше.</span></li>'+
+  '<li><b>Маленькими порциями, но каждый день</b><span>5–8 новых формул + повторение, 15–20 минут. Это эффективнее, чем три часа в воскресенье.</span></li>'+
+  '<li><b>Раз в неделю — формульный лист по памяти</b><span>На чистом листе выпиши все формулы раздела, сверься со списком. Ошибки — в «красный список» и в карточки заново.</span></li>'+
+  '<li><b>Повтор перед сном</b><span>5 минут карточек вечером и быстрая проверка утром: во сне память закрепляет выученное.</span></li></ol></div>';
+  h+='<div class="card"><b>Твои коробки</b><div class="boxes">'+['новые','1 дн','3 дн','7 дн','14 дн','30 дн'].map(function(n,i){return '<div><i style="height:'+Math.round(bc[i]/mx*62+3)+'px"></i>'+bc[i]+'<br>'+n+'</div>'}).join('')+'</div><div class="muted small">Формула считается выученной с 3-й коробки (интервал 7+ дней).</div>'+
+   '<button class="btn" data-act="cards" data-sec="all">Начать повторение'+(dc?' · '+dc+' '+plural(dc,'карточка','карточки','карточек'):'')+'</button></div>';
+  h+='<div class="card"><b>Приём «треугольник»</b><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><svg viewBox="0 0 200 150" class="g" style="width:120px;flex:0 0 120px"><polygon points="100,10 190,140 10,140" class="ax"/><line x1="46" y1="88" x2="154" y2="88" class="ax"/><line x1="100" y1="88" x2="100" y2="140" class="ax"/><text x="100" y="74" class="tri">U</text><text x="68" y="128" class="tri">I</text><text x="132" y="128" class="tri">R</text></svg><div class="small">Закрой пальцем нужную букву — останется формула. Закрыл U → I·R. Закрыл I → U/R. Закрыл R → U/I. Работает для любой формулы вида «одно = другое × третье»: F = ma, m = ρV, F = pS, A = Fs, Q = qm, Q = λm, s = vt.</div></div></div>';
+  h+='<div class="card"><b>План на 4 недели</b><div class="small" style="margin-top:6px"><b>Неделя 1 — механика.</b> Движение (дни 1–2), силы и законы Ньютона (3–4), импульс и энергия (5–6), давление и Архимед (7).<br><b>Неделя 2 — тепловые явления</b> + повторение механики карточками.<br><b>Неделя 3 — электричество, магнетизм, оптика.</b><br><b>Неделя 4 — атом и ядро</b>, формульный лист по всему курсу, пробники части 1, задачи части 2.<br><br>Каждый день: карточки «на сегодня» (~10 мин) + 3–5 задач по свежим формулам.</div></div>';
+  h+='<div class="card"><b>Типичные ловушки ОГЭ</b><div class="small" style="margin-top:6px">• Не перевели в СИ: см → м, г → кг, мин → с, кВт → Вт.<br>• Средняя скорость ≠ среднее арифметическое скоростей.<br>• В силе Архимеда — плотность жидкости, а не тела.<br>• При плавлении и кипении температура не меняется, а внутренняя энергия растёт.<br>• В №16 утверждение может быть верным физически, но не следовать из опыта.<br>• Потерянный знак «минус» или единица в ответе.</div></div>';
+  return h};
+
+/* ============ ДЕЙСТВИЯ ============ */
+function openLine(l){var ids=P1.filter(function(t){return t.line===l}).map(function(t){return t.id});var i=0;for(var k=0;k<ids.length;k++){var r=S.p1[ids[k]];if(!r||r.s<P1M[ids[k]].pts){i=k;break}}go({v:'task',ids:ids,i:i,mode:'practice'})}
+function randomTask(){var pool=P1.filter(function(t){var r=S.p1[t.id];return !r||r.s<t.pts});if(!pool.length)pool=P1;return pick(pool).id}
+function startExam(){var ids=[];for(var l=1;l<=16;l++)ids.push(pick(P1.filter(function(t){return t.line===l})).id);
+  if(cur().v==='examRes')stack.pop();go({v:'task',ids:ids,i:0,mode:'exam',inputs:{}})}
+var ACT={
+ tab:function(d){hap();setTab(d.t)},back:back,
+ line:function(d){openLine(+d.l)},
+ rand:function(){go({v:'task',ids:[randomTask()],i:0,mode:'random'})},
+ rand2:function(){var V=cur();V.ids=[randomTask()];V.i=0;V.inp=null;V.checked=false;render();scrollTo(0,0)},
+ exam:startExam,
+ prev:function(){var V=cur();if(V.i>0){V.i--;V.inp=null;V.checked=false;render()}},
+ next:function(){var V=cur();if(V.i<V.ids.length-1){V.i++;V.inp=null;V.checked=false;render();scrollTo(0,0)}},
+ retry:function(){var V=cur();V.inp=null;V.checked=false;render()},
+ seq:function(d){var V=cur();V.inp[+d.i]=V.inp[+d.i]===d.d?null:d.d;hap();render()},
+ single:function(d){var V=cur();V.inp=d.d;if(V.inputs)V.inputs[V.ids[V.i]]=V.inp;hap();render()},
+ multi:function(d){var V=cur(),k=V.inp.indexOf(d.d);if(k>=0)V.inp.splice(k,1);else V.inp.push(d.d);hap();render()},
+ check:function(){var V=cur(),t=P1M[V.ids[V.i]];if(empty(t,V.inp)){toast('Сначала дай ответ');return}
+   var r=grade(t,V.inp);V.res=r;V.checked=true;var old=S.p1[t.id];S.p1[t.id]={s:r,b:Math.max(r,old?old.b:0)};save();
+   hap(r===t.pts?'ok':(r>0?'mid':'bad'));render()},
+ exnext:function(){var V=cur();if(V.i<V.ids.length-1){V.i++;V.inp=null;render();scrollTo(0,0);return}
+   var scores={};V.ids.forEach(function(id){var t=P1M[id],x=V.inputs[id]||initInp(t);V.inputs[id]=x;scores[id]=grade(t,x);
+     if(!empty(t,x)){var old=S.p1[id];S.p1[id]={s:scores[id],b:Math.max(scores[id],old?old.b:0)}}});
+   var sum=0;for(var k in scores)sum+=scores[k];S.exams.push({d:Date.now(),s:sum});S.exams=S.exams.slice(-30);save();hap('ok');
+   stack.pop();go({v:'examRes',ids:V.ids,inputs:V.inputs,scores:scores})},
+ review:function(d){var R=cur();go({v:'task',ids:[d.id],i:0,mode:'review',inp:R.inputs[d.id],checked:true,res:R.scores[d.id]})},
+ p2:function(d){if(d.rep)stack.pop();go({v:'p2task',id:d.id})},
+ show:function(){cur().show=true;render()},
+ self:function(d){var V=cur();S.p2[V.id]=+d.s;save();hap();render()},
+ fsec:function(d){var V=cur();V.sec=d.s;hap();render()},
+ cards:function(d){go({v:'cards',sec:d.sec||'all'})},
+ cardsfree:function(){var V=cur();V.free=true;V.q=null;render()},
+ flip:function(){cur().flip=true;hap();render()},
+ rate:function(d){var V=cur(),id=V.q[V.i],r=+d.r;V.st[r]++;
+   if(!V.free)rate(id,r);
+   if(r===0){V.rq[id]=(V.rq[id]||0)+1;if(V.rq[id]<=2)V.q.push(id)}
+   V.i++;V.flip=false;hap(r===2?'ok':(r===1?'mid':'bad'));render()}
+};
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el||el.disabled)return;var f=ACT[el.dataset.act];if(f)f(el.dataset,el)});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.inp;if(!k)return;var V=cur(),val=e.target.value;
+  if(k==='num'){V.inp=val;if(V.inputs)V.inputs[V.ids[V.i]]=val}
+  else if(k==='pm0'||k==='pm1'){V.inp[k==='pm0'?0:1]=val}
+  else if(k==='fq'){V.q=val;document.getElementById('flist').innerHTML=fList(V)}
+  else if(k==='p2txt'){S.p2txt[V.id]=val;clearTimeout(save.t);save.t=setTimeout(save,600)}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.dataset.inp!=='fq'){e.target.blur();var V=cur();if(V.v==='task'&&!V.checked&&V.mode!=='exam')ACT.check()}});
+
+/* ============ СТАРТ ============ */
+if(tg){try{tg.ready();tg.expand()}catch(e){}
+  try{if(tg.isVersionAtLeast&&tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes()}catch(e){}
+  try{tg.setHeaderColor('secondary_bg_color');tg.setBackgroundColor('secondary_bg_color')}catch(e){}
+  try{tg.BackButton.onClick(back)}catch(e){}}
+if(!inTG)document.body.classList.add('web');
+var sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||new URLSearchParams(location.search).get('tab');
+if(sp&&VIEWS[sp]&&['home','p1','p2','f','learn'].indexOf(sp)>=0){tab=sp;stack=[{v:sp}]}
+render();cloudLoad();
+</script>
+</body>
+</html>
